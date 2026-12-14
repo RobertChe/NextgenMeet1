@@ -20,16 +20,16 @@ public class Floare implements Subsystem {
     public void periodic() {
         switch (state){
             case SUS:
-                floare.setPosition(0);
+                floare.setPosition(0.55);
                 break;
             case JOS:
-                floare.setPosition(0.36);
+                floare.setPosition(0.90);
                 break;
             case JOS2:
-                floare.setPosition(0.36);
+                floare.setPosition(0.90);
                 break;
             case SEMISUS:
-                floare.setPosition(0.15);
+                floare.setPosition(0.67);
                 break;
         }
     }

@@ -37,7 +37,7 @@ public class Robot {
         lingura=hw.get(Servo.class,"lingura");
         floare=hw.get(Servo.class,"floare");
         tur1=hw.get(Servo.class,"tur1");
-        tur2=hw.get(Servo.class,"tur2");
+        //tur2=hw.get(Servo.class,"tur2");
         pinpointDriver = hw.get(GoBildaPinpointDriver.class, "pinpoint");
         pinpointDriver.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
         pinpointDriver.setOffsets(DistanceUnit.INCH.fromInches(xOffset),DistanceUnit.INCH.fromInches(yOffset),DistanceUnit.INCH);

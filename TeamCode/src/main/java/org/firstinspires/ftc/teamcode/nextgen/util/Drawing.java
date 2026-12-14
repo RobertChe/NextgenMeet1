@@ -6,7 +6,7 @@ import com.acmerobotics.roadrunner.Vector2d;
 
 public class Drawing {
     public void drawImage(Canvas canvas, Pose2d pose2d){
-        //canvas.drawImage("/images/BIOBUZZ.webp",0,0,144,144);
+        canvas.drawImage("/images/BIOBUZZ.webp",0,0,144,144);
 
         final double ROBOT_RADIUS = 9;
         canvas.setStroke("#3F51B5");

@@ -32,16 +32,16 @@ public class GeneralTask {
     public static Vector startingPos1=new Vector(12.22,62.76,-87.97);
     public static Vector intoarce=new Vector(12.22,59.5,-0.18);
     public static Vector intoarce1234=new Vector(12.22,62.76,-0.18);
-    public static Vector garden=new Vector(68,62.3 ,-0.18);
+    public static Vector garden=new Vector(70.5,68 ,-0.18);
     public static Vector shoot21=new Vector(5,-61,86.5);
     public static Vector floareprep=new Vector(22.69,-38.99,-91.85);
-    public static Vector floare=new Vector(19,-58,-91.85);
+    public static Vector floare=new Vector(18,-58,-91.85);
     public static Vector intermediarfloare2=new Vector(37,-38,24.75);
     public static Vector intermediarinter=new Vector(40,-38,24.75);
     public static Vector intermediarfloare3=new Vector(9,-40,24.75);
-    public static Vector prepfloare2=new Vector(48.33,19,-0.69);
-    public static Vector floare2=new Vector(61.7,21,-1.28);
-    public static Vector park=new Vector(62.98,-33,88.65);
+    public static Vector prepfloare2=new Vector(48.33,21,-0.69);
+    public static Vector floare2=new Vector(62.8,21,-1.28);
+    public static Vector park=new Vector(62.98,-25,88.65);
     public void init(){
         globalTimer = new ElapsedTime();
         taskTimer = new ElapsedTime();
@@ -76,7 +76,7 @@ public class GeneralTask {
                     taskTimer.reset();
                     ling.setState(Lingura.State.DESCHIS);
                 })
-                .waitUntil(()->time>1100)
+                .waitUntil(()->time>1000)
                 .then(task29,()->{});
         Task task27= Task.named("pozshootultim")
                 .onStart(()->{
@@ -100,7 +100,7 @@ public class GeneralTask {
                     driveTrain.setTargetPosition(intermediarinter);
                     fl.setState(Floare.State.SUS);
                 })
-                .waitUntil(()->time>1500)
+                .waitUntil(()->time>2000)
                 .then(task26,()->{});
         Task task24= Task.named("intoarcefloare2")
                 .onStart(()->{
@@ -122,17 +122,17 @@ public class GeneralTask {
                     taskTimer.reset();
                     fl.setState(Floare.State.SEMISUS);
                 })
-                .waitUntil(()->time>200)
+                .waitUntil(()->time>100)
                 .then(task23,()->{});
         Task task21= Task.named("floare2")
                 .onStart(()->{
                     taskTimer.reset();
                     driveTrain.setTargetPosition(floare2);
-                    fl.setState(Floare.State.JOS2);
                     take.setState(Intake.State.ASPIRA);
+                    fl.setState(Floare.State.JOS2);
                     driveTrain.setPiddamon(0.6);
                 })
-                .waitUntil(()->time>800)
+                .waitUntil(()->time>900)
                 .then(task22,()->{});
         Task task20= Task.named("prepfloare2")
                 .onStart(()->{
@@ -140,7 +140,7 @@ public class GeneralTask {
                     driveTrain.setTargetPosition(prepfloare2);
                     ling.setState(Lingura.State.INCHIS);
                 })
-                .waitUntil(()->time>1500)
+                .waitUntil(()->time>2500)
                 .then(task21,()->{});
         Task task19= Task.named("intermediarfl2")
                 .onStart(()->{
@@ -164,7 +164,7 @@ public class GeneralTask {
                     driveTrain.setTargetPosition(shoot21);
                     fl.setState(Floare.State.SUS);
                 })
-                .waitUntil(()->time>1500)
+                .waitUntil(()->time>1600)
                 .then(task18,()->{});
         Task task16= Task.named("intoarcefloare")
                 .onStart(()->{
@@ -186,7 +186,7 @@ public class GeneralTask {
                     taskTimer.reset();
                     fl.setState(Floare.State.SEMISUS);
                 })
-                .waitUntil(()->time>200)
+                .waitUntil(()->time>100)
                 .then(task15,()->{});
         Task task13= Task.named("floare")
                 .onStart(()->{
@@ -197,7 +197,7 @@ public class GeneralTask {
                     shoot.setState(Shooter.State.AUTO3);
                     driveTrain.setPiddamon(0.6);
                 })
-                .waitUntil(()->time>800)
+                .waitUntil(()->time>900)
                 .then(task14,()->{});
         Task task12= Task.named("prefloare")
                 .onStart(()->{
@@ -228,14 +228,14 @@ public class GeneralTask {
                     driveTrain.setTargetPosition(intermediarfloare3);
                     shoot.setState(Shooter.State.AUTO2);
                 })
-                .waitUntil(()->time>800)
+                .waitUntil(()->time>600)
                 .then(task10,()->{});
         Task task8= Task.named("intermediar2")
                 .onStart(()->{
                     taskTimer.reset();
                     driveTrain.setTargetPosition(intermediarinter);
                 })
-                .waitUntil(()->time>1500)
+                .waitUntil(()->time>2000)
                 .then(task9,()->{});
         Task task7= Task.named("prepfl2")
                 .onStart(()->{
@@ -250,7 +250,7 @@ public class GeneralTask {
                     driveTrain.setTargetPosition(garden);
                     ling.setState(Lingura.State.INCHIS);
                 })
-                .waitUntil(()->time>1600)
+                .waitUntil(()->time>1500)
                 .then(task7,()->{});
         Task task5= Task.named("lipitperete")
                 .onStart(()->{
@@ -280,7 +280,7 @@ public class GeneralTask {
                     taskTimer.reset();
                     take.setState(Intake.State.ASPIRA);
                 })
-                .waitUntil(()-> time>1800)
+                .waitUntil(()-> time>1000)
                 .then(task3,()->{});
         Task task1 =Task.named("start")
                 .onStart(()-> {

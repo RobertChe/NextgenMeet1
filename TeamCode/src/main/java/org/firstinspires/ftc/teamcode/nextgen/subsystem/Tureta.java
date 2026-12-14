@@ -44,7 +44,7 @@ public class Tureta implements Subsystem {
         double dy = goalY - yCurrent;
         double zgoal = Math.toDegrees(Math.atan2(dy, dx));
         double robotHeading = Math.toDegrees(zCurrent);
-        double baseAngle = AngleUnit.normalizeDegrees(zgoal-robotHeading);
+        double baseAngle = AngleUnit.normalizeDegrees(robotHeading-zgoal);
         //daca in stanga sunt pozitive
         finalTargetAngle = Range.clip(baseAngle, -80, 80);
         poztureta = LUT.get(finalTargetAngle);
@@ -53,8 +53,9 @@ public class Tureta implements Subsystem {
     }
     public Tureta(Alliance alliance){
         this.alliance = alliance;
-        LUT.add(-90,0.85);
-        LUT.add(90,0.18);
+        LUT.add(-90,0.04);
+        LUT.add(0,0.52);
+        LUT.add(90,1);
         LUT.createLUT();
     }
 }

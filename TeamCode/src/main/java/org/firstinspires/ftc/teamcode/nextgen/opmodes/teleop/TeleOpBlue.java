@@ -2,12 +2,9 @@ package org.firstinspires.ftc.teamcode.nextgen.opmodes.teleop;
 
 import static org.firstinspires.ftc.teamcode.nextgen.robot.Robot.controlHub;
 import static org.firstinspires.ftc.teamcode.nextgen.robot.Robot.expansionHub;
-import static org.firstinspires.ftc.teamcode.nextgen.robot.Robot.floare;
 import static org.firstinspires.ftc.teamcode.nextgen.robot.Robot.initHardware;
-import static org.firstinspires.ftc.teamcode.nextgen.robot.Robot.lingura;
 import static org.firstinspires.ftc.teamcode.nextgen.robot.Robot.pinpointDriver;
 import static org.firstinspires.ftc.teamcode.nextgen.robot.Robot.tur1;
-import static org.firstinspires.ftc.teamcode.nextgen.robot.Robot.tur2;
 import static org.firstinspires.ftc.teamcode.nextgen.util.Variabile.blue;
 import static org.firstinspires.ftc.teamcode.nextgen.util.Variabile.green;
 import static org.firstinspires.ftc.teamcode.nextgen.util.Variabile.linV;
@@ -21,7 +18,6 @@ import static org.firstinspires.ftc.teamcode.nextgen.util.Variabile.zCurrent;
 import android.graphics.Color;
 
 import com.acmerobotics.dashboard.FtcDashboard;
-import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.acmerobotics.roadrunner.Pose2d;
@@ -45,14 +41,10 @@ import org.firstinspires.ftc.teamcode.nextgen.util.Drawing;
 import org.firstinspires.ftc.teamcode.nextgen.util.Vector;
 
 import java.util.concurrent.TimeUnit;
-@Config
-@TeleOp(name="TeleOpBun")
-public class TeleOpBun extends LinearOpMode {
+@TeleOp(name="TeleOpBlue")
+public class TeleOpBlue extends LinearOpMode {
     private boolean activShooter=false;
     private boolean arunc=false;
-    public static int pl1=0;
-    public static int pl2=0;
-    public static int pl3=0;
     @Override
     public void runOpMode() throws InterruptedException {
         initHardware(hardwareMap);
@@ -66,7 +58,7 @@ public class TeleOpBun extends LinearOpMode {
         Shooter shoot=new Shooter();
         Intake take= new Intake();
         Floare fl =new Floare();
-       // Tureta tureta=new Tureta(Tureta.Alliance.BLUE);
+        Tureta tureta=new Tureta(Tureta.Alliance.BLUE);
         ElapsedTime timer = new ElapsedTime();
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
         TelemetryPacket packet;
@@ -76,15 +68,13 @@ public class TeleOpBun extends LinearOpMode {
         pinpointDriver.resetPosAndIMU();
         waitForStart();
         while (opModeIsActive()) {
-            //tur1.setPosition(servopoz);
-           // tur2.setPosition(servopoz);
             if(g1.wasJustPressed(GamepadKeys.Button.LEFT_BUMPER)){
                 if(yCurrent>0){
                     driveTrain.setState(DriveTrain.State.AUTO);
-                    driveTrain.setTargetPosition(new Vector(8.3,61.2,-91.1));
+                    driveTrain.setTargetPosition(new Vector(11.49,60.86,-90));
                 }else{
                     driveTrain.setState(DriveTrain.State.AUTO);
-                    driveTrain.setTargetPosition(new Vector(8.3,-61.2,87.7));
+                    driveTrain.setTargetPosition(new Vector(7.4,-62.6,90));
                 }
             }
             if(driveTrain.hasReachedTarget(3,3,10)){
@@ -93,11 +83,12 @@ public class TeleOpBun extends LinearOpMode {
             if(g1.wasJustReleased(GamepadKeys.Button.LEFT_BUMPER)){
                 driveTrain.setState(DriveTrain.State.DRIVE);
             }
-            if(g1.wasJustPressed((GamepadKeys.Button.Y))){
-                //pinpointDriver.setPosition(new Pose2D(DistanceUnit.INCH,-0.02,-0.68,AngleUnit.DEGREES,0));
-                pinpointDriver.setPosition(new Pose2D(DistanceUnit.INCH,-0.02,-0.68,AngleUnit.DEGREES,0));
+            if(g1.wasJustPressed((GamepadKeys.Button.DPAD_UP))){
+                pinpointDriver.setPosition(new Pose2D(DistanceUnit.INCH,61.29,60.9, AngleUnit.DEGREES,89));
             }
-
+            if(g1.wasJustPressed((GamepadKeys.Button.DPAD_DOWN))){
+                pinpointDriver.setPosition(new Pose2D(DistanceUnit.INCH,61.6,-66.7, AngleUnit.DEGREES,-91.0));
+            }
             controlHub.setConstant(Color.rgb(red,green,blue));
             expansionHub.setConstant(Color.rgb(red,green,blue));
             loop = System.nanoTime();
@@ -160,7 +151,7 @@ public class TeleOpBun extends LinearOpMode {
             shoot.periodic();
             take.periodic();
             fl.periodic();
-           // tureta.periodic();
+            tureta.periodic();
         }
     }
 }
