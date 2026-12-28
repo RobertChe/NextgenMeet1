@@ -13,13 +13,12 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.nextgen.commandBase.Scheduler;
-import org.firstinspires.ftc.teamcode.nextgen.opmodes.auto.task.AutoMicTask;
-import org.firstinspires.ftc.teamcode.nextgen.opmodes.auto.task.GeneralTask;
+import org.firstinspires.ftc.teamcode.nextgen.opmodes.auto.task.ParkSusDeSus;
 import org.firstinspires.ftc.teamcode.nextgen.subsystem.DriveTrain;
 import org.firstinspires.ftc.teamcode.nextgen.subsystem.Lingura;
 import org.firstinspires.ftc.teamcode.nextgen.util.Drawing;
-@Autonomous(name="Auto    ")
-public class AutoMic extends LinearOpMode {
+@Autonomous(name="ParkSusDeSus")
+public class ParkSusDeSusAuto extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
         initHardware(hardwareMap);
@@ -27,10 +26,10 @@ public class AutoMic extends LinearOpMode {
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
         TelemetryPacket packet;
         double loopTime=0,loop;
-        AutoMicTask autoMicTask=new AutoMicTask();
+        ParkSusDeSus parkSusDeSus=new ParkSusDeSus();
         Lingura ling = new Lingura();
         DriveTrain driveTrain= new DriveTrain();
-        autoMicTask.init();
+        parkSusDeSus.init();
         waitForStart();
         ling.setState(Lingura.State.INCHIS);
         driveTrain.setState(DriveTrain.State.AUTO);
@@ -42,7 +41,7 @@ public class AutoMic extends LinearOpMode {
             telemetry.addData("hz",1e9/(loop-loopTime));
             telemetry.update();
             FtcDashboard.getInstance().sendTelemetryPacket(packet);
-            autoMicTask.run();
+            parkSusDeSus.run();
             loopTime = loop;
         }
     }

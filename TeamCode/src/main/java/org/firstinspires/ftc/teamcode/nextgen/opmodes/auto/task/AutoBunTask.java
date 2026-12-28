@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.nextgen.opmodes.auto.task;
 
+import static org.firstinspires.ftc.teamcode.nextgen.robot.Robot.initHardware;
 import static org.firstinspires.ftc.teamcode.nextgen.robot.Robot.pinpointDriver;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -14,11 +15,12 @@ import org.firstinspires.ftc.teamcode.nextgen.subsystem.Floare;
 import org.firstinspires.ftc.teamcode.nextgen.subsystem.Intake;
 import org.firstinspires.ftc.teamcode.nextgen.subsystem.Lingura;
 import org.firstinspires.ftc.teamcode.nextgen.subsystem.Shooter;
+import org.firstinspires.ftc.teamcode.nextgen.subsystem.Tureta;
 import org.firstinspires.ftc.teamcode.nextgen.util.Vector;
 
 import java.util.concurrent.TimeUnit;
 
-public class GeneralTask {
+public class AutoBunTask {
     public Task currentTask;
     private ElapsedTime globalTimer,taskTimer;
     public double time = 0;
@@ -40,7 +42,7 @@ public class GeneralTask {
     public static Vector intermediarinter=new Vector(40,-38,24.75);
     public static Vector intermediarfloare3=new Vector(9,-40,24.75);
     public static Vector prepfloare2=new Vector(48.33,21,-0.69);
-    public static Vector floare2=new Vector(62.8,21,-1.28);
+    public static Vector floare2=new Vector(62.5,21,-1.28);
     public static Vector park=new Vector(62.98,-25,88.65);
     public void init(){
         globalTimer = new ElapsedTime();
@@ -129,7 +131,7 @@ public class GeneralTask {
                     taskTimer.reset();
                     driveTrain.setTargetPosition(floare2);
                     take.setState(Intake.State.ASPIRA);
-                    fl.setState(Floare.State.JOS2);
+                    fl.setState(Floare.State.JOS);
                     driveTrain.setPiddamon(0.6);
                 })
                 .waitUntil(()->time>900)

@@ -34,7 +34,7 @@ import org.firstinspires.ftc.teamcode.nextgen.util.Vector;
 public class DriveTrain implements Subsystem {
     public PIDController xPID= new PIDController(xP, xI, xD), yPID = new PIDController(yP, yI, yD), zPID = new PIDController(zP, zI, zD);
     public enum State{
-         DRIVE, AUTO,OFF
+         DRIVE,AUTO,OFF
     }
     public DriveTrain(){
         pinpointDriver.setOffsets(DistanceUnit.INCH.fromInches(xOffset),DistanceUnit.INCH.fromInches(yOffset),DistanceUnit.INCH);
@@ -67,9 +67,9 @@ public class DriveTrain implements Subsystem {
        return Math.abs(xTarget-xCurrent)<xM && Math.abs(yTarget - yCurrent)<yM && Math.abs(zTarget - Math.toDegrees(zCurrent))<zM;
    }
    public static double piddamon=1;
-    public static void setPiddamon(double piddamon1){
-        piddamon=piddamon1;
-    }
+   public static void setPiddamon(double piddamonnou){
+       piddamon=piddamonnou;
+   }
 
     @Override
     public void periodic() {
@@ -86,9 +86,11 @@ public class DriveTrain implements Subsystem {
                 break;
             case AUTO:
                 pinpointDriver.update();
-                //xPID.setPID(xP,xI,xD);
-                //yPID.setPID(yP,yI,yD);
-                //zPID.setPID(zP,zI,zD);
+                /*
+                xPID.setPID(xP,xI,xD);
+                yPID.setPID(yP,yI,yD);
+                zPID.setPID(zP,zI,zD);
+                 */
                 xCurrent=pinpointDriver.getPosX(DistanceUnit.INCH);
                 yCurrent=pinpointDriver.getPosY(DistanceUnit.INCH);
                 zCurrent=pinpointDriver.getHeading(AngleUnit.RADIANS);
@@ -106,7 +108,6 @@ public class DriveTrain implements Subsystem {
                 rightFront.setPower(((x_rotation - y_rotation - z) / denominator)*piddamon);
                 leftRear.setPower(((x_rotation - y_rotation + z) / denominator)*piddamon);
                 rightRear.setPower(((x_rotation+ y_rotation- z) / denominator)*piddamon);
-
                 break;
             case OFF:
                 break;

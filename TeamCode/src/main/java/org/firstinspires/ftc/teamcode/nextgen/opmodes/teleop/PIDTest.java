@@ -43,9 +43,6 @@ public class PIDTest extends LinearOpMode {
         waitForStart();
         while (opModeIsActive()) {
             loop = System.nanoTime();
-            telemetry.addData("x",pinpointDriver.getPosX(DistanceUnit.INCH));
-            telemetry.addData("y",-pinpointDriver.getPosY(DistanceUnit.INCH));
-            telemetry.addData("z",pinpointDriver.getHeading(AngleUnit.DEGREES));
             g1.readButtons();
             rtReader.readValue();
             ltReader.readValue();
@@ -57,6 +54,9 @@ public class PIDTest extends LinearOpMode {
             shoot.periodic();
             telemetry.addData("hz",1e9/(loop-loopTime));
             loopTime = loop;
+            telemetry.addData("x",pinpointDriver.getPosX(DistanceUnit.INCH));
+            telemetry.addData("y",-pinpointDriver.getPosY(DistanceUnit.INCH));
+            telemetry.addData("z",pinpointDriver.getHeading(AngleUnit.DEGREES));
             telemetry.update();
         }
     }

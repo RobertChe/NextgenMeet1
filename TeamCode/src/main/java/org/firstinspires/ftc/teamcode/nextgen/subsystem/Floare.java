@@ -5,7 +5,7 @@ import org.firstinspires.ftc.teamcode.nextgen.util.Subsystem;
 
 public class Floare implements Subsystem {
     public enum State{
-        SUS, JOS,JOS2,SEMISUS
+        SUS, JOS,SEMISUS
     }
     State state = State.SUS;
     public void setState(State state) {
@@ -23,10 +23,7 @@ public class Floare implements Subsystem {
                 floare.setPosition(0.55);
                 break;
             case JOS:
-                floare.setPosition(0.90);
-                break;
-            case JOS2:
-                floare.setPosition(0.90);
+                floare.setPosition(0.89);
                 break;
             case SEMISUS:
                 floare.setPosition(0.67);

@@ -38,9 +38,6 @@ public class Localizer extends LinearOpMode {
         pinpointDriver.resetPosAndIMU();
         waitForStart();
         while (opModeIsActive()) {
-            telemetry.addData("x",pinpointDriver.getPosX(DistanceUnit.INCH));
-            telemetry.addData("y",pinpointDriver.getPosY(DistanceUnit.INCH));
-            telemetry.addData("z",pinpointDriver.getHeading(AngleUnit.DEGREES));
             g1.readButtons();
             rtReader.readValue();
             ltReader.readValue();
@@ -48,7 +45,11 @@ public class Localizer extends LinearOpMode {
             drawing.drawImage(packet.fieldOverlay(),new Pose2d(xCurrent,yCurrent,zCurrent));
             //NU MODIFICI DRAWING
             FtcDashboard.getInstance().sendTelemetryPacket(packet);
+            driveTrain.setPowerVector(new Vector(gamepad1.left_stick_x,-gamepad1.left_stick_y, gamepad1.right_stick_x));
             driveTrain.periodic();
+            telemetry.addData("x",pinpointDriver.getPosX(DistanceUnit.INCH));
+            telemetry.addData("y",pinpointDriver.getPosY(DistanceUnit.INCH));
+            telemetry.addData("z",pinpointDriver.getHeading(AngleUnit.DEGREES));
             telemetry.update();
         }
     }

@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.nextgen.opmodes.auto.task;
 
-import static org.firstinspires.ftc.teamcode.nextgen.robot.Robot.floare;
 import static org.firstinspires.ftc.teamcode.nextgen.robot.Robot.pinpointDriver;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -19,7 +18,7 @@ import org.firstinspires.ftc.teamcode.nextgen.util.Vector;
 
 import java.util.concurrent.TimeUnit;
 
-public class AutoMicTask {
+public class ParkJosDeSus {
     public Task currentTask;
     private ElapsedTime globalTimer,taskTimer;
     public double time = 0;
@@ -30,7 +29,7 @@ public class AutoMicTask {
     public static DriveTrain driveTrain;
     public static Floare fl;
     public static Vector startingPos=new Vector(0,0,0);
-    public static Vector startingPos1=new Vector(-68,0,0);
+    public static Vector park=new Vector(42,0,0);
     public void init() {
         globalTimer = new ElapsedTime();
         taskTimer = new ElapsedTime();
@@ -43,19 +42,18 @@ public class AutoMicTask {
         driveTrain.setState(DriveTrain.State.AUTO);
         pinpointDriver.setPosition(new Pose2D(DistanceUnit.INCH, startingPos.getX(), startingPos.getY(), AngleUnit.DEGREES, startingPos.getZ()));
         Scheduler.reset();
-        Scheduler.reset();
         Task emptyTask = Task.named("emptyTask")
                 .waitUntil(() -> false);
-        Task task30= Task.named("park")
+        Task task1= Task.named("park")
                 .onStart(()->{
                     taskTimer.reset();
-                    driveTrain.setTargetPosition(startingPos1);
+                    driveTrain.setTargetPosition(park);
                     ling.setState(Lingura.State.INCHIS);
                     fl.setState(Floare.State.SUS);
                 })
-                .waitUntil(()->time>50)
+                .waitUntil(()->driveTrain.hasReachedTarget(2.,2,5))
                 .then(emptyTask,()->{});
-        currentTask=task30;
+        currentTask=task1;
     }
     public void run(){
         driveTrain.periodic();
@@ -75,4 +73,3 @@ public class AutoMicTask {
         }
     }
 }
-
